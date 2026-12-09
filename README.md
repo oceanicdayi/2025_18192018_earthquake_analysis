@@ -26,7 +26,15 @@ CWA 地震定位報告（.P25）與波形檔（.A25）之讀取、波形分析�
 | `pfile_afile_new.ipynb` | 原始 notebook（drive_file.bin 之正名） |
 | `taiwan.geojson` | 台灣海岸線（codeforgermany/click_that_hood） |
 
-> `18192018.A25`（268 MB）超出 GitHub 單檔 100 MB 限制，未入庫——請由內部共用資料夾取得。
+> `18192018.A25`（268 MB）原始檔超過 GitHub 單檔 100 MB 限制，已切成 5 個 60 MB 分段存於 `afile_parts/`——下載後合併還原：
+
+```
+# Windows（PowerShell）
+Get-Content afile_parts\18192018.A25.part-0{0..4} -Raw -Encoding Byte | Set-Content 18192018.A25 -Encoding Byte
+# 或 Git Bash / Linux
+cat afile_parts/18192018.A25.part-0* > 18192018.A25
+```
+還原後 SHA-256：`bde49fd314d52cc6e87ba61c918d550e6912aae1c7ee2027b6a28a7b60a6b327`
 
 ## 關鍵格式筆記
 

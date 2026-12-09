@@ -72,12 +72,24 @@ footer a{color:#ffe9c4}
 <h2>下載與原始碼</h2>
 <p>
 <a class="btn primary" href="18192018_event_report.pdf">📄 完整報告 PDF（4 頁）</a>
-<a class="btn" href="18192018_summary.csv">CSV・測站表</a>
-<a class="btn" href="18192018_raw_acc.png">原始加速度 PNG</a>
-<a class="btn" href="https://github.com/oceanicdayi/2025_18192018_earthquake_analysis">GitHub repo（腳本）</a>
+<a class="btn" href="18192018.P25">定位報告 18192018.P25</a>
+<a class="btn" href="read_p_a_25.py">讀檔程式 read_p_a_25.py（obspy）</a>
 <a class="btn" href="pfile_afile_new.ipynb">原始 notebook</a>
+<a class="btn" href="18192018_summary.csv">CSV・測站表</a>
+<a class="btn" href="https://github.com/oceanicdayi/2025_18192018_earthquake_analysis">GitHub repo（腳本）</a>
 </p>
-<div class="note">A25 波形原始檔（268 MB）超過 GitHub 單檔 100 MB 限制，未入庫——位於內部 <code>\\gdms-file1\s13\events\2025\felt\06\</code>。分析方法：<code>read_p_a_25.py</code>（obspy，依個人 Colab notebook 改寫為本機腳本）。</div>
+
+<h2>波形原始檔（A25, 268 MB）</h2>
+<div class="note">單檔超過 GitHub 100 MB 上限，切成 5 個 60 MB 分段。全數下載後合併：<br>
+<code>cat afile_parts/18192018.A25.part-0* &gt; 18192018.A25</code>（Windows cmd：<code>copy /b part-00+01+02+03+04</code>）<br>
+SHA-256：<code>bde49fd314d52cc6e87ba61c918d550e6912aae1c7ee2027b6a28a7b60a6b327</code></div>
+<p>
+<a class="btn" href="afile_parts/18192018.A25.part-00">part 00（60 MB）</a>
+<a class="btn" href="afile_parts/18192018.A25.part-01">part 01（60 MB）</a>
+<a class="btn" href="afile_parts/18192018.A25.part-02">part 02（60 MB）</a>
+<a class="btn" href="afile_parts/18192018.A25.part-03">part 03（60 MB）</a>
+<a class="btn" href="afile_parts/18192018.A25.part-04">part 04（26 MB）</a>
+</p>
 
 <h2>測站速覽（震度 ≥2）</h2>
 <table>

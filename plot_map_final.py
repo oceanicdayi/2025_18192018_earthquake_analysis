@@ -59,11 +59,11 @@ seen = set()
 for name, dist, az in stn:
     la, lo = dest(epi_lat, epi_lon, az, dist)
     I = int_map.get(name, 0)
-    if I >= 3: c, s = "#e0567a", 210
-    elif I == 2: c, s = "#f0a04b", 150
-    elif I == 1: c, s = "#63b3a4", 95
-    else: c, s = "#9aa5b1", 40
-    ax.scatter(lo, la, s=s, c=c, alpha=.85, edgecolors="#33322e", linewidths=.6, zorder=3)
+    if I >= 3: c, s = "#e0567a", 240
+    elif I == 2: c, s = "#f0a04b", 170
+    elif I == 1: c, s = "#63b3a4", 110
+    else: c, s = "#9aa5b1", 46
+    ax.scatter(lo, la, marker="^", s=s, c=c, alpha=.85, edgecolors="#33322e", linewidths=.6, zorder=3)
     if name not in seen and I >= 2:
         ax.annotate(f"{name}({I})", (lo, la), fontsize=8, xytext=(4, 3),
                     textcoords="offset points", zorder=6)
@@ -72,7 +72,7 @@ ax.scatter(epi_lon, epi_lat, marker="*", s=700, c="#e02b2b", edgecolors="#33322e
            linewidths=1.2, zorder=7)
 ax.annotate(f"M{mag}\n深度 {depth_km:.0f} km", (epi_lon, epi_lat), fontsize=10,
             xytext=(-76, -4), textcoords="offset points", color="#e02b2b", weight="bold")
-hs = [plt.Line2D([],[],marker="o",ls="",ms=10,mfc=c,mec="#33322e",
+hs = [plt.Line2D([],[],marker="^",ls="",ms=11,mfc=c,mec="#33322e",
       label=f"震度 {i}") for i, c in ((3,"#e0567a"),(2,"#f0a04b"),(1,"#63b3a4"),(0,"#9aa5b1"))]
 hs.append(plt.Line2D([],[],marker="*",ls="",ms=16,mfc="#e02b2b",mec="#33322e",label="震央"))
 ax.legend(handles=hs, loc="upper left", fontsize=9, framealpha=.9)

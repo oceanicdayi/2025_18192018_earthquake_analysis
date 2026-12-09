@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025-06-19 M5.2 地震（18192018）— Pfile/Afile 分析</title>
+<style>
+:root{--paper:#faf6ef;--paper2:#f5efe3;--ink:#33322e;--ink2:#5c574d;--blue:#4a6d8c;--deep:#2f4d66;--teal:#5d8f8a;--sand:#c9a76a;--line:rgba(74,109,140,.28);--shadow:rgba(102,108,118,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.8}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+ radial-gradient(48rem 30rem at -8% -12%,rgba(74,109,140,.10),transparent 62%),
+ radial-gradient(40rem 26rem at 108% 6%,rgba(93,143,138,.09),transparent 60%),
+ radial-gradient(44rem 30rem at -6% 104%,rgba(196,138,122,.07),transparent 58%),
+ radial-gradient(46rem 28rem at 104% 100%,rgba(201,167,106,.08),transparent 60%)}
+main{position:relative;z-index:1;max-width:56rem;margin:0 auto;padding:2.5rem 1.2rem 4rem}
+header.site{background:linear-gradient(100deg,var(--deep),var(--blue) 38%,var(--teal) 72%,var(--deep));color:#fff;padding:1.1rem 1.4rem;box-shadow:0 2px 14px var(--shadow)}
+header.site h1{font-size:1.25rem;font-weight:600;letter-spacing:.04em}
+header.site p{font-size:.82rem;opacity:.88}
+h2{color:var(--deep);border-left:.34rem solid var(--teal);padding-left:.6em;margin:2.2em 0 .7em;font-size:1.25rem}
+h2::after{content:"";display:block;width:8.5rem;height:.32em;margin-top:.45em;background:
+ radial-gradient(1.6rem .3em at 12% 55%,var(--teal),transparent 70%),
+ radial-gradient(2rem .32em at 45% 60%,var(--blue),transparent 72%),
+ radial-gradient(2rem .34em at 78% 50%,var(--sand),transparent 70%);border-radius:50%;opacity:.8}
+.params{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:1.4rem 0}
+.card{border:1.5px solid var(--line);border-radius:10px 16px 10px 16px;padding:1rem 1.2rem;background:
+ linear-gradient(150deg,rgba(74,109,140,.07),transparent 42%),linear-gradient(210deg,rgba(201,167,106,.08),transparent 40%),var(--paper2);box-shadow:3px 4px 0 rgba(102,108,118,.12)}
+.card .k{font-size:.78rem;color:var(--teal);font-weight:700;letter-spacing:.1em}
+.card .v{font-size:1.02rem;font-weight:600;color:var(--deep);margin-top:.2rem}
+figure{margin:1.4em auto;max-width:44rem;text-align:center}
+figure img{width:100%;border:6px solid #fff;border-radius:3px;background:#fff;box-shadow:0 2px 6px var(--shadow),0 10px 26px var(--shadow);transform:rotate(-.35deg);border-radius:8px}
+figure:nth-of-type(2n) img{transform:rotate(.35deg)}
+figcaption{color:var(--ink2);font-size:.78rem;margin-top:.55em}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper2);font-size:.85rem;margin:.9rem 0}
+th{background:linear-gradient(120deg,rgba(74,109,140,.14),rgba(93,143,138,.10));color:var(--deep);text-align:left;padding:.55em .8em;border-bottom:2px solid var(--line)}
+td{padding:.5em .8em;border-top:1px solid var(--line);vertical-align:top}
+.btn{display:inline-block;margin:.35rem .5rem .35rem 0;padding:.55em 1.2em;border:1.5px solid var(--deep);border-radius:12px 6px 12px 6px;background:rgba(74,109,140,.10);color:var(--deep);text-decoration:none;font-weight:600;box-shadow:2px 2px 0 var(--shadow);transition:.15s}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary{background:linear-gradient(120deg,var(--blue),var(--teal));color:#fff}
+.note{border:1.5px solid var(--line);border-radius:8px 14px 8px 14px;background:var(--paper2);box-shadow:2px 3px 0 var(--shadow);padding:.9rem 1.1rem;font-size:.88rem;color:var(--ink2)}
+code{background:rgba(74,109,140,.10);border-radius:4px;padding:.1em .4em;font-size:.86em}
+footer{background:linear-gradient(100deg,var(--deep),var(--blue) 55%,var(--teal));color:rgba(255,255,255,.8);text-align:center;padding:1.3rem;font-size:.8rem;margin-top:3rem}
+footer a{color:#ffe9c4}
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>2025-06-19 M5.2 地震（事件代號 18192018）</h1>
+  <p>CWA Pfile / Afile 讀取・波形分析・震央定位 — Da-Yi Chen</p>
+</header>
+<main>
+
+<h2>地震基本參數</h2>
+<div class="params">
+  <div class="card"><div class="k">發震時間</div><div class="v">2025-06-19 20:18:39.1 UTC<br><span style="font-size:.8rem;color:var(--ink2)">（台灣 6/20 04:18:39.1）</span></div></div>
+  <div class="card"><div class="k">震央</div><div class="v">21.910°N, 119.920°E<br><span style="font-size:.8rem;color:var(--ink2)">21°54.62′N, 119°55.21′E</span></div></div>
+  <div class="card"><div class="k">深度・規模</div><div class="v">44.13 km ・ M5.2</div></div>
+  <div class="card"><div class="k">最大震度</div><div class="v">3 級（EOSA, PGA 8.5 gal）</div></div>
+</div>
+<div class="note">定位由 P25 歷程解出並與 USGS 同秒事件（20:18:37Z, 21.96N/119.79E, mb 4.9）交叉驗證。震度 ≥1 共 49 站、走時報告 201 站。</div>
+
+<h2>震央與測站</h2>
+<figure><img src="18192018_map.png" alt="震央位置圖">
+<figcaption>201 測站由 pfile「距離＋方位角（震央→測站）」反推；按震度著色（紅3/橘2/綠1/灰0），100/200 km 為參考圈。</figcaption></figure>
+
+<h2>紀錄剖面與波形</h2>
+<figure><img src="18192018_record_section.png" alt="紀錄剖面">
+<figcaption>49 站垂直向加速度（Ch1）按震央距排列，振幅正規化——P 波走時曲線清晰（近站 ~11 s、遠站 ~45 s）。</figcaption></figure>
+<figure><img src="18192018_displacement.png" alt="位移波形">
+<figcaption>32 站位移（count→gal ×3.1153⁻⁴、兩次積分＋1 Hz 高通），紅虛線為 P 到時；Pd(3s) 標於各站。</figcaption></figure>
+
+<h2>下載與原始碼</h2>
+<p>
+<a class="btn primary" href="18192018_event_report.pdf">📄 完整報告 PDF（4 頁）</a>
+<a class="btn" href="18192018_summary.csv">CSV・測站表</a>
+<a class="btn" href="18192018_raw_acc.png">原始加速度 PNG</a>
+<a class="btn" href="https://github.com/oceanicdayi/2025_18192018_earthquake_analysis">GitHub repo（腳本）</a>
+<a class="btn" href="pfile_afile_new.ipynb">原始 notebook</a>
+</p>
+<div class="note">A25 波形原始檔（268 MB）超過 GitHub 單檔 100 MB 限制，未入庫——位於內部 <code>\\gdms-file1\s13\events\2025\felt\06\</code>。分析方法：<code>read_p_a_25.py</code>（obspy，依個人 Colab notebook 改寫為本機腳本）。</div>
+
+<h2>測站速覽（震度 ≥2）</h2>
+<table>
+<tr><th>測站</th><th>震度</th><th>PGA (gal)</th><th>P 到時 (UTC)</th><th>Pd 3s (m)</th></tr>
+<tr><td>EOSA</td><td>3</td><td>8.5</td><td>20:18:49.86</td><td>0.534</td></tr>
+<tr><td>SMS</td><td>2</td><td>4.8</td><td>20:18:55.57</td><td>0.005</td></tr>
+<tr><td>SCL</td><td>2</td><td>3.3</td><td>20:19:01.38</td><td>0.016</td></tr>
+<tr><td>D106</td><td>2</td><td>3.1</td><td>20:18:55.03</td><td>0.014</td></tr>
+<tr><td>WCHH</td><td>2</td><td>2.8</td><td>20:19:14.80</td><td>0.006</td></tr>
+<tr><td>SEB</td><td>1</td><td>1.7</td><td>20:18:55.86</td><td>0.040</td></tr>
+<tr><td>HEN</td><td>2</td><td>2.9</td><td>20:18:54.69</td><td>0.030</td></tr>
+</table>
+
+</main>
+<footer>資料來源：中央氣象署地震測報中心事件檔 18192018（P25/A25）・ 分析：obspy ・ <a href="https://github.com/oceanicdayi/2025_18192018_earthquake_analysis">GitHub</a></footer>
+</body>
+</html>

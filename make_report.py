@@ -24,6 +24,7 @@ pdf = PdfPages(OUT)
 
 # ---- 第 1 頁：地震基本參數 ----
 fig = plt.figure(figsize=(8.27, 11.69))  # A4
+ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off")   # 移除預設座標軸框與刻度
 fig.text(.08, .93, "2025-06-19 M5.2 地震 — Pfile/Afile 分析報告", fontsize=20, weight="bold", color="#2f4d66")
 fig.text(.08, .905, "事件檔 18192018（P25 / A25）", fontsize=11, color="#5c574d")
 plt.hlines(.895, .08, .92, color="#5d8f8a", lw=2, transform=fig.transFigure)
@@ -31,22 +32,25 @@ plt.hlines(.895, .08, .92, color="#5d8f8a", lw=2, transform=fig.transFigure)
 param = [
     ("發震時間（UTC）", "2025-06-19 20:18:39.1"),
     ("臺灣當地時間（UTC+8）", "2025-06-20 04:18:39.1"),
-    ("震央位置", "21°54.62′N, 119°55.21′E  (21.910°N, 119.920°E)"),
-    ("震央描述", "臺灣西南方海域（美國地質調查所同秒事件：21.96N/119.79E, mb 4.9）"),
+    ("震央位置", "21°54.62′N, 119°55.21′E\n(21.910°N, 119.920°E)"),
+    ("震央描述", "臺灣西南方海域\n（美國地質調查所同秒事件：21.96N/119.79E, mb 4.9）"),
     ("震源深度", "44.13 km"),
     ("芮氏規模", "5.2 (ML，pfile)"),
-    ("記錄測站數", f"201 站（震度 ≥1 共 {n_all} 站）"),
-    ("最大震度", f"震度 3×{len(st_3)} 站： " + ", ".join(f'{r["station"]}(PGA {r["PGA_gal"]} gal)' for r in st_3)),
-    ("震度 2 測站", ", ".join(f'{r["station"]}' for r in st_2)),
+    ("記錄測站數", "201 站（震度 ≥1 共 49 站）"),
+    ("最大震度", "震度 3 × 1 站：EOSA（PGA 8.5 gal）"),
+    ("震度 2 測站", "HEN, D106, SMS, SCL, WCHH"),
     ("資料檔", "18192018.P25（定位報告，18 KB）\n18192018.A25（波形，446 站 × 3 分量 × 500 s @ 100 Hz）"),
-    ("分析方法", f"obspy 讀檔 → 震度≥1 站 Ch1 切窗（P 前 5 s ∼ 後 40 s）→\n"
-                 "count→gal（×3.1153⁻⁴）→ 兩次積分＋1 Hz 高通＝位移 → P 檢核與 Pd(3s)"),
+    ("分析方法", "obspy 讀檔 → 震度≥1 站 Ch1 切窗（P 前 5 s ∼ 後 40 s）\n"
+                 "→ count→gal（×3.1153⁻⁴）→ 兩次積分＋1 Hz 高通＝位移\n"
+                 "→ P 檢核與 Pd(3s)"),
 ]
 y = .86
 for k, v in param:
+    n = v.count("\n") + 1
     fig.text(.08, y, k, fontsize=11.5, weight="bold", color="#4a6d8c", va="top")
-    fig.text(.36, y, v, fontsize=11, va="top")
-    y -= .046 if "\n" not in v else .076
+    fig.text(.36, y, v, fontsize=10.5, va="top", linespacing=1.5)
+    y -= .042 + .026*(n-1)
+fig.text(.08, y-.01, "報告同時發佈：github.com/oceanicdayi/2025_18192018_earthquake_analysis", fontsize=9, color="#5c574d")
 
 # ---- 第 2 頁：震央位置圖 ----
 fig2 = plt.figure(figsize=(8.27, 11.02))

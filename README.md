@@ -13,7 +13,8 @@ CWA 地震定位報告（.P25）與波形檔（.A25）之讀取、波形分析�
 |---|---|
 | `18192018.P25` | 定位報告（ASCII，201 測站走時） |
 | `read_p_a_25.py` | 核心：unpackAfile/unpackPfile → Stream、切窗、位移、Pd |
-| `plot_map_final.py` | 震央與測站位置圖（dist+az 反推，海岸線 GeoJSON 驗證） |
+| `plot_map_nsta.py` | 震央位置圖（測站＝官方 nsta24 站籍座標，三角形） |
+| `station_coords.csv` | nsta24 對應各站經緯度（含生效日過濾） |
 | `plot_record.py` | 紀錄剖面（49 站按震央距排列） |
 | `make_report.py` | 整合 PDF（參數/地圖/剖面/測站表，4 頁） |
 | `18192018_map.png` | 震央位置圖 |
